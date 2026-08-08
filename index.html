@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Павел Томшин — набор в группы робототехники</title>
+<meta name="description" content="Кванториум: набор в очные группы робототехники для 7–11 классов. Робофутбол по регламентам RoboCup и подготовка ко ВсОШ. Занятия бесплатные, отбор через анкету и собеседование.">
+<meta property="og:title" content="Павел Томшин — набор в группы робототехники">
+<meta property="og:description" content="Робофутбол по регламентам RoboCup и подготовка ко ВсОШ по робототехнике. Бесплатные очные занятия в Кванториуме, 7–11 классы.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Golos+Text:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B0F14;
+    --panel:#121821;
+    --panel-2:#0E141B;
+    --line:#1E2733;
+    --text:#E7EDF3;
+    --muted:#8A97A6;
+    --orange:#FF7A1A;
+    --green:#35C97B;
+    --blue:#4FA3FF;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Golos Text', sans-serif;
+    font-size:16px;
+    line-height:1.5;
+    overflow-x:hidden;
+  }
+  .wrap{max-width:1040px; margin:0 auto; padding:0 24px;}
+  h1,h2,h3{font-family:'Unbounded', sans-serif; letter-spacing:-0.01em;}
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;}
+
+  /* background grid texture */
+  .grid-bg{
+    position:fixed; inset:0; z-index:-1;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 44px 44px;
+    opacity:0.35;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 90%);
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:88px 0 64px;
+    border-bottom:1px solid var(--line);
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--orange);
+    display:flex; align-items:center; gap:10px;
+    margin-bottom:22px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:8px; height:8px;
+    background:var(--orange);
+    display:inline-block;
+    animation:pulse 1.8s infinite ease-in-out;
+  }
+  @keyframes pulse{ 0%,100%{opacity:1;} 50%{opacity:0.25;} }
+
+  .hero h1{
+    font-size:clamp(34px, 6vw, 56px);
+    font-weight:700;
+    line-height:1.06;
+    max-width:820px;
+  }
+  .hero h1 .hl{color:var(--orange);}
+  .hero .role{
+    margin-top:18px;
+    font-size:clamp(16px, 2.4vw, 19px);
+    color:var(--muted);
+    max-width:600px;
+  }
+  .hero-cta{
+    margin-top:36px;
+    display:flex; gap:14px; flex-wrap:wrap;
+  }
+  .btn{
+    font-family:'Unbounded', sans-serif;
+    font-size:14px;
+    font-weight:600;
+    padding:14px 24px;
+    border-radius:2px;
+    border:1px solid transparent;
+    cursor:pointer;
+    display:inline-flex; align-items:center; gap:10px;
+    text-decoration:none;
+    transition:transform .15s ease, background .15s ease;
+  }
+  .btn-primary{background:var(--orange); color:#0B0F14;}
+  .btn-primary:hover{transform:translateY(-2px);}
+  .btn-ghost{border-color:var(--line); color:var(--text);}
+  .btn-ghost:hover{border-color:var(--muted);}
+
+  /* stat strip */
+  .stat-strip{
+    margin-top:56px;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    border:1px solid var(--line);
+  }
+  .stat-strip .stat{
+    padding:20px 18px;
+    border-right:1px solid var(--line);
+  }
+  .stat-strip .stat:last-child{border-right:none;}
+  .stat .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:26px;
+    color:var(--green);
+    font-weight:500;
+  }
+  .stat .label{
+    margin-top:6px;
+    font-size:13.5px;
+    color:var(--muted);
+    line-height:1.4;
+  }
+  @media (max-width:720px){
+    .stat-strip{grid-template-columns:repeat(2,1fr);}
+    .stat-strip .stat:nth-child(2){border-right:none;}
+  }
+
+  .price-banner{
+    margin-top:1px;
+    border:1px solid var(--line);
+    border-top:none;
+    background:var(--panel);
+    padding:16px 20px;
+    display:flex;
+    align-items:center;
+    gap:16px;
+  }
+  .price-banner .price-num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:20px;
+    color:var(--green);
+    flex-shrink:0;
+  }
+  .price-banner .price-text{
+    font-size:15px;
+    color:var(--muted);
+    border-left:1px solid var(--line);
+    padding-left:16px;
+  }
+  @media (max-width:520px){
+    .price-banner{flex-direction:column; align-items:flex-start; gap:8px;}
+    .price-banner .price-text{border-left:none; padding-left:0;}
+  }
+
+  /* ---------- SECTION shell ---------- */
+  section{padding:64px 0;}
+  .sec-head{
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:36px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:18px;
+  }
+  .sec-head .tag{
+    font-family:'IBM Plex Mono', monospace;
+    color:var(--orange);
+    font-size:13px;
+  }
+  .sec-head h2{font-size:clamp(24px,3.6vw,32px); font-weight:600;}
+
+  /* ---------- ABOUT / DOSSIER ---------- */
+  .about{
+    border:1px solid var(--line);
+    background:var(--panel);
+    display:grid;
+    grid-template-columns:220px 1fr;
+  }
+  .about-id{
+    padding:28px 22px;
+    border-right:1px solid var(--line);
+    background:var(--panel-2);
+    display:flex; flex-direction:column; justify-content:space-between;
+  }
+  .about-id .avatar{
+    width:160px; height:160px;
+    border:1px solid var(--orange);
+    object-fit:cover;
+    display:block;
+  }
+  .about-id .name{
+    margin-top:18px;
+    font-family:'Unbounded'; font-weight:600; font-size:17px;
+    line-height:1.3;
+  }
+  .about-id .since{
+    margin-top:6px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px; color:var(--muted);
+  }
+  .about-body{padding:28px 26px;}
+  .about-body p{color:#C9D2DC; margin-bottom:14px; max-width:620px;}
+  .about-body p:last-child{margin-bottom:0;}
+
+  .achv-list{margin-top:20px; border-top:1px solid var(--line);}
+  .achv{
+    display:grid;
+    grid-template-columns:70px 1fr;
+    gap:16px;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .achv .yr{font-family:'IBM Plex Mono', monospace; color:var(--green); font-size:13px; padding-top:2px;}
+  .achv .txt{color:#C9D2DC; font-size:15.5px;}
+  .achv .txt b{color:var(--text); font-weight:600;}
+
+  @media (max-width:680px){
+    .about{grid-template-columns:1fr;}
+    .about-id{border-right:none; border-bottom:1px solid var(--line); flex-direction:row; align-items:center; gap:16px;}
+    .about-id .avatar{margin:0; width:88px; height:88px;}
+  }
+
+  /* ---------- TRACKS DIAGRAM ---------- */
+  .tracks-intro{color:var(--muted); max-width:640px; margin-bottom:36px;}
+
+  .ptrack{
+    border:1px solid var(--line);
+    background:var(--panel);
+    padding:28px 24px 20px;
+    margin-bottom:8px;
+  }
+  .pt-row{position:relative; height:58px; margin-bottom:14px;}
+  .pt-row:last-of-type{margin-bottom:26px;}
+  .pt-bar{
+    position:absolute; top:0; height:100%;
+    border-radius:2px;
+    display:flex; flex-direction:column; justify-content:center;
+    padding:0 16px;
+    box-sizing:border-box;
+  }
+  .pt-tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:.04em;
+  }
+  .pt-title{
+    font-family:'Unbounded', sans-serif;
+    font-size:14.5px;
+    font-weight:600;
+    margin-top:3px;
+  }
+  .pt-row.football .pt-bar{background:rgba(53,201,123,0.14); border:1px solid var(--green);}
+  .pt-row.football .pt-tag{color:var(--green);}
+  .pt-row.olymp .pt-bar{background:rgba(79,163,255,0.16); border:1px solid var(--blue);}
+  .pt-row.olymp .pt-tag{color:var(--blue);}
+
+  .pt-axis{position:relative; height:1px; background:var(--line);}
+  .pt-mark{
+    position:absolute; top:8px;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    color:var(--muted);
+    white-space:nowrap;
+  }
+  .pt-caption{
+    font-size:13.5px; color:var(--muted);
+    margin-top:34px;
+    max-width:560px;
+  }
+  @media (max-width:520px){
+    .pt-title{font-size:12px;}
+    .pt-tag{font-size:9.5px;}
+  }
+  .track-cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    margin-top:28px;
+  }
+  .track-card{background:var(--panel); padding:26px 24px;}
+  .track-card .tk-head{
+    display:flex; align-items:center; gap:10px;
+    font-family:'IBM Plex Mono'; font-size:12.5px;
+    text-transform:uppercase; letter-spacing:.08em;
+    margin-bottom:14px;
+  }
+  .track-card.football .tk-head{color:var(--green);}
+  .track-card.olymp .tk-head{color:var(--blue);}
+  .track-card h3{font-size:19px; font-weight:600; margin-bottom:10px;}
+  .track-card p{color:#C9D2DC; font-size:15.5px; margin-bottom:14px;}
+  .track-card ul{list-style:none; font-size:15px; color:var(--muted);}
+  .track-card li{padding-left:16px; position:relative; margin-bottom:7px;}
+  .track-card li::before{
+    content:"—"; position:absolute; left:0; color:var(--muted);
+  }
+  @media (max-width:680px){.track-cards{grid-template-columns:1fr;}}
+
+  /* ---------- SELECTION STEPS ---------- */
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .step{background:var(--panel); padding:26px 22px; position:relative;}
+  .step .n{
+    font-family:'IBM Plex Mono'; font-size:12px; color:var(--orange);
+    margin-bottom:12px;
+  }
+  .step h3{font-size:16.5px; font-weight:600; margin-bottom:8px;}
+  .step p{font-size:14.5px; color:var(--muted);}
+  @media (max-width:680px){.steps{grid-template-columns:1fr;}}
+
+  /* ---------- CTA ---------- */
+  .cta{
+    border:1px solid var(--orange);
+    background:linear-gradient(180deg, rgba(255,122,26,0.08), transparent);
+    padding:44px 36px;
+    text-align:center;
+  }
+  .cta h2{font-size:clamp(22px,3.6vw,30px); font-weight:700; margin-bottom:12px;}
+  .cta > p{color:var(--muted); max-width:520px; margin:0 auto 26px;}
+  .cta-row{display:flex; gap:14px; justify-content:center; flex-wrap:wrap;}
+  .note{
+    margin-top:18px;
+    font-family:'IBM Plex Mono'; font-size:13px;
+    color:var(--muted);
+  }
+
+  /* application form */
+  .apply-form{
+    text-align:left;
+    max-width:560px;
+    margin:0 auto;
+    display:grid;
+    gap:14px;
+  }
+  .apply-form .f-row{display:grid; gap:6px;}
+  .apply-form .f-row.two{
+    display:grid; grid-template-columns:1fr 1fr; gap:14px;
+  }
+  .apply-form label{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--muted);
+    letter-spacing:.03em;
+  }
+  .apply-form input[type="text"],
+  .apply-form input[type="tel"],
+  .apply-form select,
+  .apply-form textarea{
+    width:100%;
+    background:var(--panel-2);
+    border:1px solid var(--line);
+    color:var(--text);
+    font-family:'Golos Text', sans-serif;
+    font-size:15px;
+    padding:11px 12px;
+    border-radius:2px;
+    outline:none;
+    transition:border-color .15s ease;
+  }
+  .apply-form input:focus,
+  .apply-form select:focus,
+  .apply-form textarea:focus{border-color:var(--orange);}
+  .apply-form textarea{resize:vertical; min-height:70px;}
+  .apply-form .f-consent{
+    display:flex; align-items:flex-start; gap:10px;
+    font-size:13.5px; color:var(--muted); text-align:left;
+  }
+  .apply-form .f-consent input{margin-top:3px; flex-shrink:0;}
+  .apply-form .f-submit{
+    font-family:'Unbounded', sans-serif;
+    font-size:14px; font-weight:600;
+    background:var(--orange); color:#0B0F14;
+    border:none; padding:14px 24px; border-radius:2px;
+    cursor:pointer; transition:transform .15s ease;
+  }
+  .apply-form .f-submit:hover{transform:translateY(-2px);}
+  .apply-form .f-submit:disabled{opacity:.6; cursor:default; transform:none;}
+  .apply-form .f-status{
+    font-size:13px; min-height:18px;
+  }
+  .apply-form .f-status.ok{color:var(--green);}
+  .apply-form .f-status.err{color:#FF6B6B;}
+  @media (max-width:520px){
+    .apply-form .f-row.two{grid-template-columns:1fr;}
+  }
+
+  footer{
+    padding:32px 0 60px;
+    color:var(--muted);
+    font-size:13px;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    border-top:1px solid var(--line);
+    margin-top:8px;
+  }
+</style>
+</head>
+<body>
+
+<div class="grid-bg"></div>
+
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="eyebrow">Набор в группы · 2026/2027</div>
+    <h1>Готовим роботов‑футболистов<br>и призёров <span class="hl">ВсОШ</span> по робототехнике</h1>
+    <p class="role">Павел Валерьевич Томшин — педагог дополнительного образования в Кванториуме Лицея №110, 20 лет в образовании. Набираю мотивированных ребят 7–11 классов на два трека — робофутбол и подготовку ко ВсОШ.</p>
+    <div class="hero-cta">
+      <a href="#cta" class="btn btn-primary">Оставить заявку →</a>
+      <a href="#tracks" class="btn btn-ghost">Как устроен курс</a>
+    </div>
+
+    <div class="stat-strip">
+      <div class="stat"><div class="num">20</div><div class="label">лет в образовании и подготовке команд</div></div>
+      <div class="stat"><div class="num">5</div><div class="label">призёров заключительного этапа ВсОШ‑2026 по робототехнике — готовил всех 10 участников от Свердловской области</div></div>
+      <div class="stat"><div class="num">4</div><div class="label">команды-чемпионы и призёры РобоКап Россия 2026 (места 1, 2, 4, 6)</div></div>
+      <div class="stat"><div class="num">8</div><div class="label">стран, где проводил курсы для преподавателей робототехники</div></div>
+    </div>
+
+    <div class="price-banner">
+      <div class="price-num">0 ₽</div>
+      <div class="price-text">Занятия бесплатные. Участники оплачивают только детали для своего робота.</div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="sec-head"><span class="tag">01</span><h2>Обо мне</h2></div>
+
+    <div class="about">
+      <div class="about-id">
+        <div>
+          <img class="avatar" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAUDBAQEAwUEBAQFBQUGBwwIBwcHBw8LCwkMEQ8SEhEPERETFhwXExQaFRERGCEYGh0dHx8fExciJCIeJBweHx7/2wBDAQUFBQcGBw4ICA4eFBEUHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh4eHh7/wAARCAEEAQQDASIAAhEBAxEB/8QAHAAAAQUBAQEAAAAAAAAAAAAABQACAwQGAQcI/8QATBAAAQMCBQEEBQUNBwIGAwAAAQACAwQRBQYSITFBEyJRYQcUMnGBVnSRlLIVIzM1NjdCUnWxs8HRCBYkJjRioVXwQ0RGU2Nyc4Lh/8QAGgEAAgMBAQAAAAAAAAAAAAAAAAECAwQFBv/EACYRAQEAAgEEAgICAwEAAAAAAAABAhEDBBIhMTJBE1EiMwUjYRT/2gAMAwEAAhEDEQA/APsJcXV5h6T87uY5+C4NOWuG1RUMP0sb/MoDRZrz5g+BufTsJraxv/hRnutP+53AXneL+krMda8+qyRUEf6sTQT9Lr/8LGnlNQBqTNmZnuucexAf/WYj9yiOaczX/H+J/WHIUkgCv96czf8AX8T+sOS/vTmb/r+J/WHISeE1AFzmrM3ygxP6w5NdmrM3ygxP6w5CSmOQBY5rzP8AKHE/rDkx2bM0X/KHFPrLkJcEwg6kAXdm3NPyixT6y5Ndm7NNvyixT6y5CHJhCAMHN2avlHiv1lyYc3Zr+UmK/WXIQeEy3KAMHOGa/lJiv1ly4c4Zr+UmK/WXIM4ADlNIQBl2cM2W/KXFvrLk3++ObPlLi31pyDEbJjgUIeho5yzb8pcW+tOTHZzzd8psW+tOQUqNyDHDnPN3ynxf605RuzpnD5T4v9acgrkw8IA0c65w+VGMfWnJhztnH5U4x9acgjgUxyAOf32zj8qcY+tuXHZ3zkP/AFTjH1tyAlNegmlpfSNnikcHR5lr3kf+64SD6HArb5X9O2JQPjhzDhsVXFezp4DpkA8dPB92y8ecmFB7fZmVMz4JmegFZg1aydg2ew917D4Fp3Hv4RlfE+X8bxLL+LQ4nhVS+nqIje7eHDq0jqCvqz0Z53w/OuCCqg0w1sNm1VNfdjvEeLT0KDlaxJJJBsr6TcfdgWX3CBxbV1RMUJH6Pi74D/kheEuJcSSSSTckrZ+mHEHVebXUodeKkjawDpqIuT/yB8Fi0gaVwpxCaQmHEkkkBw8LlinJIBhBso3DdTnhROFikEZTSnkJrttyQB5phG4Jp80AxvM8NNG4UcbqhzTa7eL/ABWWkzNjNX3YaSXUXWADrG/9FXeSJTCvRHclN5OxCxVBXY2WxiWYk76xYbD3otR43BHLonk3OwJ4R+SDto8RdKwQ2nxiCUOkJ1Rg21W/kicL6aZhdHMC5ouWgG6czg7ajsoyEyStp2vaztGgu9m5tdPadQ1DqpblQsNLVG8WKlPKieN0yiNwTCnuTCgqjde6jcpX8KMhBoymvT3JjhdBI3cKJylcNlG4IOo3o56Ps0VeUs1UuLU5JjB7Ooj6SRk94W8eo80DeoXoD7po6mCspIaumkEkEzBJG4cOaRcFJeV+gfN8Eno7paSslaJKGV9MNR5aLOb9Adb4JIPbG5vlM2acTe7n1qRv0OI/khaI5mH+ZMT+eS/bKHINwri6VxANPC4nFcsgOJLtkrIDiY8bqSyaRtcoCMNu6yDY7LM8CnhjL9RsLdf/AOIvUv0w6Q4C/Pn5JrPUY4hI9zNR5Lja4WXl5LvUaOLCe6xjsutexplaZpgb6bWjb8VbfRR0UB7RzSdPsN7oKKVuJtc8xUsdh+i9ze6PO3VZ3EZ5bkNlc8u3Li32j5bKuJWXarjOIQ09G5sZaxwb7IFtlkjik7adjDDrcX3vpvstIzB5JWvrK4SPjvez3d0/Dqq1Y2kpoH2jaA02F27/APY9yY0iw3Fi2WOKojtcX72wR3DcWgbWWp55GSMN3NcLgjyWPpqB1TNHWu1caY2EWvvym4+4YfSirFQIZIQGgg7u3T9ix6dVw0mKU4LGsbI7vMaPHy96hooZoYNTC4Bps4H+ixWVMzjtBRzTdo3243/pDrcL0WJ3rMDamnewlzd7HZ/n5HxUbvEpjK4e+1rhe5HBTHhNdI1x9XnD4SD3XW9k+/wUcc2qV0Ugs9vPgfNX8XLvxVfLxa8x1wUblK/lROV6imP4URUr+FG5AiNyaU9wTCgkblG5SOTHDZCSF6hep3qCQgIGl/CcaqMNpnQQuIa55fz1sB/JJB3HdJB6e1Zm/KTE/nkv2yhqJZm/KTE/nkv2yhxSgNK4uriYcPK4nLlkAkl1JANQrHa91GwFpbqPDeSURq6iOniMkhsF59mXHWGqf2twBcaLbuVWeXjwsww3U78wuildJVTsiYL2aNyfcn0+JsrBqYeza7i4JWRlLp7yyM0t6NHDfd4ozg2H9oWPe4gA8Ot+5ZK144tLEWOtHpdqI3LOT8f5BWGUdBTv7TsHyznjW6599rJ9BTgNL2WAI/W3JROM00IdI8tkkLbW/wC+ij3aT/Htn8Tpp5XiQxv8L34/ohUlFHHVNicwVGja3G/nyts90U7dXdBZwRwD5eKEz4fFE+R40vIFyL7D3qP5E/xbZWtpi+W7ndnGNidVreQssrmmlbVskMTQYWv0nfiy31Vhr5w2Rw1AXtYbDqh/93jJQvuC5zzexNrm/RSx5MSvDXl0MHq9ZGWODZ2kWLibX6L2DJtS+fDmsc3vBt9N+D1CBHLhbLpdE0yMAa4PGxt4o/hFM6mZEdOh7XWcG8EJ3OVH8dgoHdo8w3Jkb7Grn3KnLAQRJCdMl7OYfZP9CoKuol9bLo3bNfZ7T49EQkmBImjcC5ze+1w9sIl/SNnjSKCUSsOruvabOBXXBQyxtlf61S62PGzm8tI9/VSse2SMPButnFlueWLkw7aa4KNymKhcrVUNPCjcpCo3IPSNzUwhTFMeg1eQWVSZw3Vuf2ULqX77FLYRufc7FJQF5vyklsPeMzflJifzyX7ZQ5EczflJifzyX7ZQ5MOHlcK6eVwphxJJJAJccQ1pJ2AXUKx6r0gUkbgHubqcfAKOV1Dxm7oLxWtNZUPiY9rY28ucdgFm8TwxslVJUDQRa+oo7T0kJOqSKWQXu4ng/BV67RITDTND2sPe0Hk+9YMsvtv48P0zoYIpyXM1abaRbjzV6neXyatLrmwaz9b3q5Dhc9S9ruzNiN9tkdwTLTyS92wO9zyFRlzSem7Dpb9qEU08r208V7DaR/8AIeSkeJ5Jeyb97GrS3T4ePvWvo8uwxM7g+KnZgjGu1taL3VV5/wDi6dNAWjpJZ5Y6WEFsbDbV4+NkT+5TC8RNYTGOf9x8UapKEQNsBd3jbhWmQbXHKruVq3DCY5M1VYcyOIs0gdAq8GHtgDJZQHOGwb4I7iEeqVot4XKq1EV3tcOCSEplo8uOXyoT0ML5dWlpcRygGLRuga6RgvoN7BaarjdG1rmk7G6pVlE6QusBYi6nORC8LF1Eb3vZPC64lBDh4+H81ZoBrphDVucRcBsnRh8/ijkWDXicLWsbjyVF8EkBe5wBv+ieCQrseWM3L0/jcV6mKooKYSUxfKWkieEixI6281SpqqH1kGK7YZdtP6rkfYH1dCJ2kX48weiy+IUnYvnfTnS8d8tPl0WvDJy+WbF3bbKNwUOGVIq6Nk3Uje/ipnrdGXRiY4J64UEjKjcFKQmPUTV5/YKB1hIuj0w7hQKsG7kBT1e9JPDQkq9w3vuZh/mTE/nkv2yhqJZm/KPE/ncv2yhquIiE1OXCgGlJI8pIBLMuiFVitRUFxLWkAj3LSnhAILRSzd5oGrUQeSquX4p8fyUccqZo5PUqd9nkC7rbMvz/AMFGMu4YyCiEj7vc/e5QqGJ1TiGrS0AuL7uO+9lqYu5C1oPAXL5r9Ox0mP2tU9PE1gdpFyidMwBmw3VOn/AtV6k2G/wWT06PcsRAmwOysMhaRfhRRi7ver0Tbsudk5EbShjaQnujG9mDhcYdAItupdRI8FOI78h1VT6gdt1SbAC6zhtfdFZtzyq0jDe/CView+enaQQLW6Km+K1h4IpIy4sSqVQ3ci+/RQqUVXMAY7ZB54mT3YRsSfgjMu0Tr+CEU+7pCepTRy9AuCxz0mIVFO86myNLRvwQbj+aG4mCKpzZG3HDgebeXuWjrR2dSJrDu2KE1zS+drNYkYSdJHI8At/HdyOP1E/kE4aOxmkicedwRwQrrlDIWslu3Tr1WcpXLo8d3HNz8U1cK6uFTIwppF04ppUQhlHcKCVY7zkbl9goLVe0UBWskupKvtN7xmb8o8T+dy/bKHohmb8o8T+dy/bKHq4nCmlPcDZNKAYeVwrpXCgOLN4x2dNVvn3NiBpWkKxGepHRSsj1Wa95c4nwsNlVy/FPj+Qjl6Vss5fbtCdg8n9y0gP3sbLLZPja5uomwtdakADujhcjn9u50s1iJ0m8LSr8I7oAVCgH3poV9jrLLfbZFqEEG6uxuuFUi7wCsxqyVC1Jfw3SDyAQUmgDgBccQP0UwjLiTsLrmoG9wn7Obf2QVE5wF2D/AJQlPMV5bEmx4VCf2wrrtnHdUah1nE+ShanIo1jtDH34IQuE2jv1cURriTEVSawNg8zx5IlKqGOMc6O7PCxWTgxCSKta11yDZouFtqpna07zexAXmuLz9hi7GPs3vWt7+q3dO5vU4+RiYkztcwnQ9xsOvuVo34PPVUKEyyOeS8SAvDh0t4/uRF5JN3G5XR4/TkcnswppTnJpVqBpXF0riQRTDuoJWCz3I5Lwgdd7ZSoVkk3UUlHQe+5mA/vHie3/AJuX7ZQ+wRLMv5R4n87l+2UOVgNIumOClsmOQERCaVIQmFANPKwHpHcBiFMx36QNr7rfrB+kLVNi1NExty1hINlVy3xpZxS27gpkloNGHm5PiVp2W1hZzJjS2gsSNtvctBHuR71yeXzXe4fGInSnSAiDASAUMhkYxgLnADzRGCaNwABCzXFplX4BYBWWNf4EqvCevTxVyGRt9JOxHKnjCrg8Unh2xba5KmIjLbBwPuK4G98npZS0igkab7G3jZRPjNt91ccWNb3iAq73sc7SOVGxOVRmbYHblDZg4k24RiqLWt3ICB1dXTxuLS7dR7dn3RWqTaM3VPVqAYPcnvq2SSFha4A8WCrE2qQ0us3co7dFbt0O7hBHWxC87zvCIsYie5trOv71v2OIBJHS6xXpCp3uEThvZ4+haOHLTL1E3NpcJJYHtYR3Q0lp9yuE3UdJROfilQYN29mwXPkE9dThsscTmwuOr+3DyuFIlcJVylwri6uJBHLwgeIfhCjkg2QPEhaQooUblJMPKSib6FzKP8xYl87l+2VQsr2ZT/mPE/ncv2yh91YTpCa4bJXSPCQROTCpCmOTBh3CyGd6Z/rUEocGRkFrnjlvuWwKp4/RR1eDPDhci5WbqPEla+km8rP+BOT9P3OMYGluqwPX3lFaiTsHjfgIblaF0eG972tV/gruLxF8YcD71zeS/wAnW4vgqS10znF5ubDax2CY/Gqqnbp7J3GzuVyorsPw6idPVysZG0bk9fJBpc4Ndhzq2hwaWena4N1EgB1zZRmNy+MWZZTGbtGMNzrXibQ+PuarElbPD8bZPGCeo+C8aGZKvEqprKTBaftO0bG5nrHeaTxcWROhzFWYdVupK2ilhc07tcb/AEKWfHlh7hcXNhn4l29lpqsSAOaRp8Vb9Zv+kVgcDzFSVLQ2F+/VvVaLVWSQdrHTut0uQqLa0ybFqirDRa+x5QrEcZbRxl+guPGyBYjjracOE7Xse39EhYvMObauaMso6YuJ9nV1UsZbSympsfxzN1QA8Mc0NB45KHQVmI4kWvhbJp5u5uyzlQcx4dBTV1VDRNimDnEyAnSB5jlW8DzRmGumbDT0VFIx8ZkY5t2bDxBH/K0Tgy1uRj/9PH3atamGoqBHokOlw625T2zF1w7psD4rO4dmyCqkdDX0/q0jXaTvdt/ejNLUsknvcEDiypyjRJNbgywF+oltrNAIWczjC00rXE7tJC0NHI6SJxA2LroLmhv3gNHtPuB5mxUuP5KebfZUuV4nTU5NiHabHbyQx2xIWhyxTGmoDNI+wLDfysFnHOuSfErodL8snM6yawwlIlNJSJTHHzWxgPCSa1wsuF26WipS+ygGKOs8o7K7urOYu49qQlTUy7dJRXSSN9F5l/KPE/ncv2yh6I5lP+Y8T+dy/bKHEiys0jsrrh4K4UhwUhDTwmOTzwmOKDNcnNbrje0i92ppO6mpHhvaC1yW7LP1U/12tfQ/3yBWGwmFr2HbvFWKynfLFobp1W4PCknLe2jIFi4bohAwG3jZcflv27nDjJ4YHE8pGtlMtXOXFpuxgHdajeE4RSQYdJQiFrqeQaXNJ48x4FaCppTYvA5VKOklL9Ie6K54tuoY82UXXjxs1QrDsHpMNmbURM++DcFwbz+ttyUyrwWnxGqNRLUyh97l1tlp48GiNnSPdK7oXHhcq6GONhANvEKWfNll7Lj48ePxhGYpaGGDEe0iaGjjYL0CikHqQG3CzMcDWTNeRfdaGnI7AutZQm6uuLG50i7abQQNJQl2EUs4ZMWSNIYGPDDyFoccaJqnTzbhT4DE17+zeAQ4WsVLdnoXHwGQUEUtD6qSZIQbtDnbt/olR4XHSNle2Jre0FnO5Jb4LSz4HSm5ZGWOPLmOIKqSYGCCJKuqc39XVsn+XP8Aaj8eG92MfJg1FLXO0tu48aRawRuiwOJoaZpHv08CwGyKwYVHA64uWnqRuiDoGNhLRfjlV3K32noGqGMgY9rb77AIdVQdvoGnVZ17Ijijwe4NyOVVp3BszZDw3dX8fhRzSXwdihezLskgvG4ECwWP1bLQ43Vy/ch7XjSJXbN+KzOqwXT6P42uT/ktTkkn6Oc5NJTS4dVwuC1ubTwV0FRaktaCOlPcKzmLH74UfcSWFZ3GDaQpWHFFJM1JKKb6RzM4f3jxPcf6uX7ZQ7V5oHnLNEEGb8Zhc9t46+dp38JHBDG5so7/AIQfSp7VteeEhwVl2Zqo3DaUfSnjMtLb8IPpQk0Tio3kdSgTMfhldZr1N68Hi90tgT1i/K42XS/UDZCjVtHVRurAOqV1Zo8crjdwZrWtEjXMdqF77dEWw/S6Jrhz1QSG01Eydh1AmxV2ifK1oc12x6Li82Otx6Piz7pscY0l9g3rZTR0zdeoiw6iybTHUxp5NlbYQOeqzdrTLswxix2QzFbNZckWKLTyaeDt1WcxWU1MvZM9lp5CcizGIYgZZQ0eKOsjtSGyGYdEGusjzaeQ0l2sJBHIVuOKW5PbIYswsk7Tjey5l53aVtgbkDhXcdiHZ6ByhNI11HO2qjcQ4bEdEXEX+XiNzFd0Y1WK6YgRu0KhheJR1A0OIa/wRMuFlUhljYqzxsDNNgqEj26HAm1lcq38oLUSOMpj/W6o0qtC6t2qWVzR7Vgo2N3aHNJBO4T526Zi0G/mpqXSJ97bC60Y+lGdlyjJZqqh91Hs3DWCwb4IJJUjxTs3VrX49Vdm64a623uQOWqPiuxxzWMkef5rvktFvWx4pj6oA7OQKWs0nlQ+vG/KltW0XrY8V0VV/wBJZ1tYSdlOyckXBTRHHVQ0ndAMUlDpDupXTkt5QqtkNzvdFPbutviUlU7Q+SSWj2AelvMuLx+lPNsLKmzGY3WNaNI2AneFlDmPGL39bP0BE/TB+drOH7drf471lVIDUeaMZYb+tEj3K23OeLgbPas0ujqgPSMk5qr66sMU5NwQbgr2bCpXvo2uc4kkL559HP41f8P5r6Cwc/4FnuUQuFzvFMe53iukqN6AK5cqJPWjTGTuPBNj4rWUsRNJqA4dusLg0pixSA9C630rdUrnCJ7OAub1mOq63QZ242foYpHWjFlb1tc3vIVRyHswCeF2epeXdnEN1gvh1cK7ilW547GK+5tdZ7E604Ye0cxz2dSOiOmIt9oguI5VapgjlYWyNa4HY3CMfbTLFTCMcpqogxP0uP6DtitLHizo6YMvYW4WKrMChadVNdh/R0u4VZ8GKF5hdWSXHBI6K/cQym6OY5idPEO0qJmMB8Tys/DjNPiMnZ0bZSA72nNsFG/AHzffZnPmd4vKL4ZhsUMQAjawjwCNw8bpfDTZk0Y77eR4hGaCsY+EAut43Q2JmkA35TW9x+pvdd4eJVFh55SzQxM4ElAax3+Jbv1RFs5IsRuqFa0GdhPUpxlyuqpVZAqzvssp6QMeq8KENPQvEclSCHutchvl4LWTANnJcAD0K8p9JdW2fNzKcEnsIQD7ybrb083mwdZncMLoOL3W1OJJPJKrzm291Kd2hV6g2abrpuLvahUP3tdV+08yu1R3d5KrrsjRW6EKVxJ6ojFvZC6PcXRWmFwFIk36KFVxs8o3p7vCCYqQJTslTVElHrSS2bJ+mD87WcP27W/x3rKrVemD87WcP27W/wAd6yqkCSSSQGo9HX41d8P5r6Cwb/Qs9y+ffR3+NXfD+a+gcGP+BZ7kqS2Ux6eUx6RmRv7OVkl7aXAr0TCnCWMP5Dm3XnD+Fscl1zZKQRk96I6SPLoVk6vHuw23dDn256/bRPa6Mt2tdN3a46RuVPUMdLB3D3huFDp1Am5uFya7eFRSTgShh2f0KfTnvjXYm9wAg1XgIqZ3VL5pwR7NnEW+CGVeGV8T+7iVQWgWttwp4arTjhv7bSKGMyXJAuozRl83eaL26BY2loJpDqfidUwj43RNkOJMDQzGHaf9zBeylcP+r501aWSGGGMCQtFh1VKeppbj76wfFZurwuSpJdU4rUvA6DYIZLglO9+gdq7/AHPeSSnMZ+0cuDU9tBimOUFI4RCcPlG+hm5CtYdUQYhRtqIpNX/fVDMDwOCmjvHCL/pG3KP0dI2IOc1oY07EdCqs8pL4UZYyIpnOZJGwDvO6K1JD3tRF7BQ04bLib3H2WNsP6q3VOLYneXCU8s2d8s5jFRHSQ1FVO7TFBGZHHwA3XghxOTGMdqcRkFu1kJaPBvRa7+0TmV9Dg1PhFNM1tRXSWmbfcRAfzP7l5/lg9xnuXX6Xj7cd1xeu5e7Ltn01J4CrVPslWOgVWp4ctTFAmrO5VVWarclVgNwnEaJULdgjEA2CGUPshFYBsEwndwfcs/i5HaI+82afcs7i5++pU4p3STNSSRsz6YPztZw/btb/AB3rKrVemD87WcP27W/x3rKqQJJJJAaf0efjR/w/mvoHBz/gWe5fP3o8/Gr/AIL6Awf/AETPcEiXOqa9OTXpGifwpcGxB+HYkyYbxuOl48lE/hG8g4IcZxy72E09K3tZDbY24CVks1Txtxu43VNPenD2DUHAW36FROc9klnCwJ4QykxB0lZM/YM7ZzALbNsUSY5plbJzqO4d08Fx+Xjkysjv8ed7Zamhf2jLkWA2sUn00U3tNCaO60v1Cx5BU0DwWhZssco24Z7nsNqcHjcCY3uYfJDJcAmc6/rM1j01Fa1ukm4F1I2NpB23Tx2t7/DL02CsY1rXySOHXdEYsOgjFw0fQivYtbctI8yq85a11ubp3cLu2olhAOnuDxT5zpphdxAJ2XKiQCMXB3Oyic8SMs47HYb7JTG1VyZwqP23FuzfHxTcSqDBEQXA7b+SifOIWaWOAd4IfVvfLq1uvqV/HhJ5rLld+HnvpNyNT5yop6+jaW43Rs1x23MzBvot+5eZ5bDm2Y8FrmHS5p5BHIXv2X3vhxiql1W0yMjA+F1ivTDlyLAs7irpohHTYjEJwGiwEh9r+q63Fd4RxOqx1yVnj7AVWr2Dh4q3buBVaoXJVigGqtnFVgd1Yq/bcqoJuE4V9DVB+DCKwcBCaD2AitO7omSWT2Cs9i/4VaF/slZ7F/wiVSDikkUkgznpg/O1nD9u1v8AHesqtV6YPztZw/btb/HesqpAkkkkBp/R5+NHe4L6Awf/AETPcvAfR5+M3fBe/YP/AKJnuCRfa4mvTk16DQv8LE36L3L0Y5eGE5SMsrP8RWN1vPUAjYLzj0a4Acbx9jpW3pqYh7/M32C+gOyDaQRgAACw8ka8B4k6lbT4hiNLp3jqnO+BAKlExiOlw26FGcx0Qp8ySyD2agXv5hVHU7SN9/eFx+XK48leg45MuOVUNWRIGON2lXI3bXc+4PFj08FQnjDQXBvCiillYCGOsD0Ue6Ze0pjcb4Go5g0911wn9vptyLoKatzr90B/R100VU7gLWPjfZR7Fl5aNPqHGzLbHdQuN3EE3NjZDYqiqJDXaG38PBSOmc1xA58Sn2o/kycqpHdnd52HAUTS5wB4B3t5rhY6R13G9yrMdOTYnjlK3XotW3ypyRuLy63PASdTkNBcd7ImIWm56DhQV2mGnfM8gNaFC5LcYzOUR90s3YnQNO8NVG4+7QFp/TxlebEcp0tbTRa6ihOuwG7mW3Ci9BWXpH4pjWZ6i5ZWzNjgafBoFz9K9Zx2ka/DLgCw5Xa6efwjg9Xf9lfGhtpCqVZFl7xmL0a4Vi9S+elmfQ1DzvpF2E+Y6LB5j9E+bKCN76eKGujHBhcbn4EK6xleT1ftFVhyimO4ViuGSluIYdVUx/8AkiIH0oNFIHSWBB36FBUdoL6RZE4NkMoTZoRKE8oJO8nSs/jH4RHye6VnsZNpEqe9qF0lHqKSQ0A+mD87WcP27W/x3rKrV+l5pd6W84BoJP3dreP/AM71SwjJmbMX0/czLuJ1ergx0ziPpspGApL1zA/7O3pQxJsb5cEbQMf1qZWtIHmLr1DJX9kxhcybNWZWObyaeibY+7Wf6I0Hz56PSBiRHXbZfReWMJxKupI20lFPKSBuGGy9myb6Hsg5TjAwnA43yjmWod2jz9K28dHHDCOxiZG0bWa21k5j9l9vF8L9G+NVIa+rfDSsPTVdy0VN6MsIhZrrayaW3NrC69Ek0xsLnkbIS9z6qcC2xNreScmxT8pYLh+HNMeH04hivfbl3mVpZY7RHZRYTThjBsiL2dw7J6Eeb58ph6v64xnfgdq944KBQgOaHW5W/wAw0YlY9j291wIXnWGyOjfJSS+3E8t+HRcnrcNWV2+h5O/Ds/RlXBqDnDw3AQzsXb7geS0ro2vbwfeENrafQ7tCPeQsLaECE6zp3XJKaRzrhtuuyJdmHG+kAW5UDnPa4BrSQUu6jtQMLm2BbunWLnAnZTRRuJJItdWWRAEm3Pkn3XRaiuyE7EKzExzm6SDbyUrY3ONrWCvRxNYywHvQFRsQDbdEIx2OWsfDQQC75naAPFaCcBsZNlzJlEavGpq4tu2mbZt+hIUuHDvzkHJnOPC5Vssq4ZFhuH0+HwNAjhbYnxPUrQ1VOHUhYd7tVfA4mkb832ReeO0RsF6DCa8POZ5XK7ecVELqeqdG7x2KJU1QeyDHEk9D4qzjlF2hLwO+FQog1xDXixaVOyaVfaWspaKpj7LEKKCpiPIkjDv3rOY16HMhYzCZRgVPTvdv2lN97d9A2/4Wycxjndn0U9OfVRpc+7enko2Hp4li/wDZ8ow0nBsYqInjcMqAHD6QFicW9E2d8LLiKCKvjHDqaTUT/wDqd19VCtjPDxfzSlrWxss5kbtvBLQ0+LK/DcUoC5lfh1VTOHSSMhZLGHAzEE7+C+66qqZWEwtoYJB11NuEAzDkHKePUr4cYy/Ru1D8JB95e0+8I0NPiO6S+lq7+z7lCSoc6lxzEqaLpG4h+n42SS0b1SbAMAwzG8QqaLA8NiqJ6qSWWb1Zpe97nkklxF9yVfbUSaA0BjR5NASSUginYCdZ5SpXubI2x55SSTC6XEbgkJ3bSWPeKSSQVZ5HPHeN07C2NdUXISSU8Ua1VG1oaLDorBCSSVSgRjLGuj3HivKcWAjzPMGiwc1rj70klh63+t0f8d/ZRCn3XauNojuBzyEklyI64XUQMjcSzUPK+yijaNPCSSVCSMBr9gprDUkkiEfFuVdjADb23SSTJRxZxEZseVpsqRsgy/TiNoHaMMjz1JJSSWvofnWXrv6RjMeJ1WB4FSy0HZtc+UNOpt9rXUeVMy4jiL2RVTYHB3JDCD+9JJdmOLPYpjDAHOWfAtWNt15SSU4jl7W27uaSr5p4n2Lm3NkklXQimpobGzbKpUMbHC5zeQkkowLOFRsbTBwG53JTqxodYFJJOhD2MX6g+hJJJAf/2Q==" alt="Павел Томшин">
+          <div class="name">Томшин<br>Павел Валерьевич</div>
+          <div class="since">В ОБРАЗОВАНИИ С 2006</div>
+          <div class="since" style="margin-top:4px;">ГОТОВЛЮ К ОЛИМПИАДАМ — 14 ЛЕТ</div>
+        </div>
+      </div>
+      <div class="about-body">
+        <p>В образовании — 20 лет, из них 14 лет готовлю школьников к олимпиадам и соревнованиям по робототехнике. Сейчас веду очные группы в Кванториуме и продолжаю тренировать команды, которые побеждают на всероссийских и международных турнирах.</p>
+
+        <div class="achv-list">
+          <div class="achv"><div class="yr">2026</div><div class="txt"><b>5 призёров</b> заключительного этапа ВсОШ по информатике (профиль «Робототехника») — из 10 участников от Свердловской области, всех готовил к олимпиаде.</div></div>
+          <div class="achv"><div class="yr">2026</div><div class="txt">Подготовил команды-<b>чемпионов и призёров</b> открытого российского чемпионата РобоКап Россия — 1, 2, 4 и 6 места.</div></div>
+          <div class="achv"><div class="yr">2025/26</div><div class="txt">Председатель региональной предметно-методической комиссии ВсОШ, профиль «Робототехника».</div></div>
+          <div class="achv"><div class="yr">2025</div><div class="txt">Подготовил команду, занявшую <b>3‑е место</b> на RoboCup Asia‑Pacific в Абу‑Даби, ОАЭ.</div></div>
+          <div class="achv"><div class="yr">2024/25</div><div class="txt">Член центральной предметно-методической комиссии (ЦПМК) ВсОШ, профиль «Робототехника».</div></div>
+          <div class="achv"><div class="yr">2017–2025</div><div class="txt">Проводил курсы для преподавателей робототехники в России, Беларуси, Казахстане, ОАЭ, Турции, Греции, Румынии и Коста‑Рике.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRACKS -->
+  <section id="tracks">
+    <div class="sec-head"><span class="tag">02</span><h2>Робофутбол — не отдельный кружок, а фундамент для ВсОШ</h2></div>
+    <p class="tracks-intro">Регламенты RoboCup требуют той же инженерной культуры, что и практический тур олимпиады — поэтому целенаправленная подготовка ко ВсОШ начинается уже с 8 класса, <b style="color:#E7EDF3">после</b> робофутбола в 7 классе, а не вместо него. При этом футболом занятия только начинаются, но не заканчиваются: ребята продолжают строить и программировать футболистов до 11 класса и даже в вузе — участие в олимпиадах и чемпионатах тренирует выносливость, стрессоустойчивость и командные отношения. Конечная точка олимпиадного пути — поступление в вуз.</p>
+
+    <div class="ptrack" role="img" aria-label="Робофутбол — входная точка перед ВсОШ, продолжается и после начала олимпиадной подготовки, до вуза">
+      <div class="pt-row football">
+        <div class="pt-bar" style="left:0%; width:100%;">
+          <span class="pt-tag">ВХОДНАЯ ТОЧКА</span>
+          <span class="pt-title">Робофутбол (RoboCup)</span>
+        </div>
+      </div>
+      <div class="pt-row olymp">
+        <div class="pt-bar" style="left:20%; width:80%;">
+          <span class="pt-tag">С 8 КЛАССА</span>
+          <span class="pt-title">Подготовка ко ВсОШ</span>
+        </div>
+      </div>
+      <div class="pt-axis">
+        <span class="pt-mark" style="left:0%;">7 класс</span>
+        <span class="pt-mark" style="left:20%; transform:translateX(-50%);">8 класс</span>
+        <span class="pt-mark" style="left:100%; transform:translateX(-100%);">Вуз</span>
+      </div>
+      <p class="pt-caption">Робофутбол — входная точка для ребят с некоторым опытом в робототехнике. С 8 класса подключается подготовка ко ВсОШ.</p>
+    </div>
+
+    <div class="track-cards">
+      <div class="track-card football">
+        <div class="tk-head">▸ Трек А</div>
+        <h3>Робофутбол по регламентам RoboCup</h3>
+        <p>Для мотивированных ребят 7 класса с бэкграундом в робототехнике (например, на конструкторах). Робофутбол даёт цельный инженерный цикл, а не набор разрозненных навыков: проектирование шасси, проектирование электроники, производство деталей, сборка, пайка — и только потом программирование. Каждая компетенция работает на одну общую задачу, а не существует отдельно — это та же инженерная культура, что нужна для успешного участия в ВсОШ. Многие ребята строят футболистов до 11 класса и даже в вузе — этим занятия начинаются, но не заканчиваются.</p>
+        <ul>
+          <li>Проектирование шасси и электроники под регламент</li>
+          <li>Производство деталей, сборка, пайка</li>
+          <li>Программирование на C++ и Python</li>
+          <li>Соревнования разного уровня — выносливость, стрессоустойчивость, командные отношения</li>
+        </ul>
+      </div>
+      <div class="track-card olymp">
+        <div class="tk-head">▸ Трек Б</div>
+        <h3>Подготовка ко ВсОШ, профиль «Робототехника»</h3>
+        <p>Для ребят 8–11 классов с опытом. Решаем задачи из архива прошлых лет — практический и проектный туры в формате настоящей олимпиады. Цель — качественная подготовка к олимпиаде.</p>
+        <ul>
+          <li>Практический тур — программирование робототехнического устройства</li>
+          <li>Проектный тур — разработка робототехнического устройства под ТЗ</li>
+          <li>Разбор реальных заданий прошлых этапов</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- SELECTION -->
+  <section id="selection">
+    <div class="sec-head"><span class="tag">03</span><h2>Как проходит отбор</h2></div>
+    <div class="steps">
+      <div class="step">
+        <div class="n">ШАГ 1</div>
+        <h3>Анкета</h3>
+        <p>Коротко о себе, опыте и мотивации — по ссылке ниже. Занимает 5–7 минут.</p>
+      </div>
+      <div class="step">
+        <div class="n">ШАГ 2</div>
+        <h3>Очное собеседование</h3>
+        <p>Знакомство, короткий разговор о вашем интересе к робототехнике — без «экзамена».</p>
+      </div>
+      <div class="step">
+        <div class="n">ШАГ 3</div>
+        <h3>Старт в группе</h3>
+        <p>Зачисление в группу по классу и уровню — робофутбол или трек ВсОШ.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section id="cta">
+    <div class="cta">
+      <h2>Готовы попробовать?</h2>
+      <p>Заполните форму — после этого свяжусь и договоримся об очном собеседовании.</p>
+
+      <!-- ⚠ ЗАМЕНИТЕ access_key на свой ключ с web3forms.com (получаете мгновенно на email) -->
+      <form id="applyForm" class="apply-form">
+        <input type="hidden" name="access_key" value="4d201850-9a94-4d7c-8a5c-3e085f3f452c">
+        <input type="hidden" name="subject" value="Новая заявка — набор в робототехнику">
+        <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="f-row two">
+          <div class="f-row">
+            <label for="f-name">ФИО ученика *</label>
+            <input type="text" id="f-name" name="ФИО" required placeholder="Иванов Иван">
+          </div>
+          <div class="f-row">
+            <label for="f-grade">Класс *</label>
+            <select id="f-grade" name="Класс" required>
+              <option value="">Выберите класс</option>
+              <option>7 класс</option>
+              <option>8 класс</option>
+              <option>9 класс</option>
+              <option>10 класс</option>
+              <option>11 класс</option>
+            </select>
+          </div>
+        </div>
+        <div class="f-row">
+          <label for="f-school">Школа *</label>
+          <input type="text" id="f-school" name="Школа" required placeholder="Лицей №...">
+        </div>
+
+        <div class="f-row">
+          <label for="f-contact">Контакт для связи (телефон / ник) *</label>
+          <input type="text" id="f-contact" name="Контакт" required placeholder="+7 ... или @username">
+        </div>
+
+        <div class="f-row">
+          <label>Удобный способ связи</label>
+          <div style="display:flex; gap:20px; margin-top:2px;">
+            <label class="f-consent" style="align-items:center;">
+              <input type="checkbox" name="Способ связи: MAX" value="MAX">
+              <span>MAX</span>
+            </label>
+            <label class="f-consent" style="align-items:center;">
+              <input type="checkbox" name="Способ связи: Telegram" value="Telegram">
+              <span>Telegram</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="f-row">
+          <label for="f-exp">Опыт в робототехнике *</label>
+          <textarea id="f-exp" name="Опыт в робототехнике" required placeholder="Опишите свой опыт в робототехнике"></textarea>
+        </div>
+
+        <div class="f-row">
+          <label for="f-why">Почему хочет попасть в группу *</label>
+          <textarea id="f-why" name="Мотивация" required placeholder="Коротко о себе и интересе к робототехнике"></textarea>
+        </div>
+
+        <div class="f-row">
+          <label for="f-time">Удобное время для очного собеседования</label>
+          <input type="text" id="f-time" name="Удобное время" placeholder="Например: будни после 16:00">
+        </div>
+
+        <label class="f-consent">
+          <input type="checkbox" required>
+          <span>Согласен(на) на обработку персональных данных ученика в целях набора в группу.</span>
+        </label>
+
+        <button type="submit" class="f-submit">Отправить заявку →</button>
+        <div id="formStatus" class="f-status"></div>
+      </form>
+
+      <p class="note" style="margin-top:14px;">Вопросы задавайте в <a href="https://t.me/paveltomshin" class="mono" style="color:var(--blue); text-decoration:underline;">Telegram →</a></p>
+      <div class="note">Количество мест ограничено</div>
+    </div>
+  </section>
+
+  <script>
+    const applyForm = document.getElementById('applyForm');
+    const formStatus = document.getElementById('formStatus');
+    applyForm.addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const submitBtn = applyForm.querySelector('.f-submit');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Отправка…';
+      formStatus.className = 'f-status';
+      formStatus.textContent = '';
+
+      const formData = new FormData(applyForm);
+      const payload = Object.fromEntries(formData.entries());
+
+      try {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.success) {
+          formStatus.className = 'f-status ok';
+          formStatus.textContent = 'Заявка отправлена! Скоро свяжусь с вами.';
+          applyForm.reset();
+          submitBtn.textContent = 'Отправить заявку →';
+        } else {
+          throw new Error(data.message || 'Ошибка отправки');
+        }
+      } catch (err) {
+        formStatus.className = 'f-status err';
+        formStatus.textContent = 'Не получилось отправить. Попробуйте ещё раз или напишите в Telegram.';
+        submitBtn.textContent = 'Отправить заявку →';
+      }
+      submitBtn.disabled = false;
+    });
+  </script>
+
+  <footer>
+    <div>Павел Томшин · Робототехника</div>
+    <div class="mono">Кванториум Лицея №110</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
